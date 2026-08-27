@@ -21,7 +21,11 @@ Sidekiq.configure_server do |config|
 end
 ```
 
-Without it, the Cancel button records a flag nothing reads.
+Cancel is also **off by default**: set `c.cancel_enabled = true` to render the button
+and open the route. Without the middleware (or jobs that poll
+`RoundhouseUi.cancelled?(jid)`), the Cancel button records a flag nothing reads.
+
+> **Sidekiq only.** Solid Queue does not advertise `:cancel`.
 
 ## What Cancel does
 

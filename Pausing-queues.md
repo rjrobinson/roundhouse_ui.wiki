@@ -37,11 +37,13 @@ If you install it and the warning persists, your workers have not restarted.
 
 ## Sidekiq Pro and Enterprise
 
-**Install nothing.** Pro ships enforced pause, and Roundhouse uses it
-automatically: it reopens `Sidekiq::Queue` with `pause!`/`unpause!` and
-*prepends* pause support onto `Sidekiq::BasicFetch`, so any Pro worker enforces
-pauses whether or not a fetch strategy is configured. `super_fetch` honours it
-too.
+**Install nothing.** Pro ships enforced pause and Roundhouse uses it automatically:
+when `Sidekiq::Queue` responds to `pause!`, Roundhouse delegates to it instead of
+writing its own registry. Any Pro worker then enforces pauses with no Roundhouse
+fetcher installed.
+
+How Pro enforces it is Pro's business and is not documented here — nothing in this
+project exercises it, so anything we wrote about it would go stale unnoticed.
 
 When Roundhouse detects Pro it delegates to `Sidekiq::Queue#pause!`, reads
 paused state from Pro's registry, advertises `native_pause`, and drops the

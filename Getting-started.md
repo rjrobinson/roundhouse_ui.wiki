@@ -76,7 +76,8 @@ Nothing below is required. Add pieces as you find you want them.
 | **Errors** | Failures grouped by class + error, so one bad deploy is one row |
 | **Busy** | What is running this second |
 | **Metrics** | Throughput, failure rate, backlog velocity, capacity |
-| **Audit log** | Who did what |
+| **Snapshots** | Queue backups taken before purging — Sidekiq only |
+| **Audit log** | Who did what — Sidekiq only, needs Redis |
 | **Settings** | Per-person preferences, stored in your browser |
 
 `⌘K` (or `Ctrl+K`) opens a command palette from anywhere — paste a JID, a queue

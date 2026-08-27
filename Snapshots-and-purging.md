@@ -15,6 +15,10 @@ you take first.
 
 Both actions are audit-logged with who did them.
 
+> **Sidekiq only.** Snapshots read Sidekiq's queues through Redis, so on Solid Queue
+> the Snapshot button and the Snapshots page are hidden and the routes refuse. Purge
+> still works — take a database backup instead.
+
 ## When you actually need this
 
 The honest answer is: when a queue is full of work you cannot let run right now

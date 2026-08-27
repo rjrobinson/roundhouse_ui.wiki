@@ -26,9 +26,22 @@ section this backend genuinely cannot serve.
 | Workers | ✅ | ❌ follow-up |
 | Capsules | ✅ | ❌ Sidekiq 7+ concept |
 | Native pause | Pro/Ent only | ✅ always |
+| Snapshots | ✅ | ❌ reads Sidekiq's queues through Redis |
+| Audit log | ✅ | ❌ needs Redis |
+| Enqueue and Edit | ✅ (opt-in) | ❌ no `push` |
+| Scheduled → "Enqueue now" | ✅ | ❌ no `add_to_queue` |
+| Retry a dead job | ✅ | ✅ |
 
 Capabilities are declared, not guessed — `backend.supports?(:retries)` — so the
-navigation, the command palette and the bulk actions all gate on the same list.
+navigation, the command palette and the bulk actions all gate on the same list, **and
+so does the route**. A controller declares its gate beside its actions:
+
+```ruby
+requires_capability :snapshots, only: %i[snapshot]
+```
+
+and a `before_action` refuses the request server-side. Hiding a control while leaving
+its route open is how an ungated bulk action once emptied a set.
 
 ## Running both at once
 
